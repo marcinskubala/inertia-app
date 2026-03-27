@@ -21,6 +21,18 @@ Thumbs.db
 
 # composer vendor dir
 /vendor
+# composer lock file
+/composer.lock
+# composer itself is not needed
+composer.phar
+
+# node modules dir
+/node_modules/
+# node lock file
+/package-lock.json
 
 # Codeception C3
 c3.php
+
+#devcontainer
+/.devcontainer

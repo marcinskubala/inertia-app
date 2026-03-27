@@ -1,3 +1,6 @@
+This repository includes software originally developed by Yii Software
+(https://www.yiiframework.com/) and distributed under the BSD License below.
+
 Copyright © 2008 by Yii Software (https://www.yiiframework.com/)
 All rights reserved.
 

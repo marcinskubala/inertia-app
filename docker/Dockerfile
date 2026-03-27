@@ -1,6 +1,6 @@
 FROM composer/composer:2-bin AS composer
 
-FROM dunglas/frankenphp:1-php8.2-bookworm AS base
+FROM dunglas/frankenphp:1-php8.5-bookworm AS base
 
 RUN apt update && apt -y install \
     unzip
@@ -39,11 +39,11 @@ COPY --from=composer /composer /usr/bin/composer
 # Based on https://frankenphp.dev/docs/docker/#running-as-a-non-root-user
 RUN \
 	groupadd --gid ${GROUP_ID} ${GROUP_NAME}; \
-    useradd --gid ${GROUP_ID} --uid ${USER_ID} ${GROUP_NAME}; \
-	# Add additional capability to bind to port 80 and 443 \
+	useradd -m --gid ${GROUP_ID} --uid ${USER_ID} ${USER_NAME}; \
 	setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp; \
-	# Give write access to /data/caddy and /config/caddy \
-	chown -R ${USER_NAME}:${GROUP_NAME} /data/caddy && chown -R ${USER_NAME}:${GROUP_NAME} /config/caddy
+	chown -R ${USER_NAME}:${GROUP_NAME} /data/caddy; \
+	chown -R ${USER_NAME}:${GROUP_NAME} /config/caddy
+ENV HOME=/home/${USER_NAME}
 USER ${USER_NAME}
 
 #

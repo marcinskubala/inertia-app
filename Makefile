@@ -80,6 +80,11 @@ cs-fix: ## Run PHP CS Fixer.
 	$(DOCKER_COMPOSE_DEV) run --rm app ./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php --diff
 endif
 
+ifeq ($(PRIMARY_GOAL),npm)
+npm: ## Run npm.
+	$(DOCKER_COMPOSE_DEV) run --rm vite npm $(CLI_ARGS)
+endif
+
 #
 # Tests and analysis
 #

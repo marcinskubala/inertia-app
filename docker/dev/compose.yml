@@ -19,4 +19,13 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     tty: true
+  vite:
+    image: node:24
+    working_dir: /app
+    volumes:
+      - ../:/app
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "${VITE_DEV_PORT:-5173}:5173"
+
 

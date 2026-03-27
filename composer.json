@@ -1,41 +1,30 @@
 {
-    "name": "yiisoft/app",
+    "name": "maskulabs/inertia-app",
     "type": "project",
-    "description": "Yii3 web application template",
+    "description": "Yii3 + Inertia.js web application template",
     "keywords": [
         "yii3",
+        "inertia",
+        "vue",
         "app"
     ],
     "license": "BSD-3-Clause",
     "support": {
-        "issues": "https://github.com/yiisoft/app/issues?state=open",
-        "source": "https://github.com/yiisoft/app",
-        "forum": "https://www.yiiframework.com/forum/",
-        "wiki": "https://www.yiiframework.com/wiki/",
-        "irc": "ircs://irc.libera.chat:6697/yii",
-        "chat": "https://t.me/yii3en"
+        "issues": "https://github.com/maskulabs/inertia-app/issues",
+        "source": "https://github.com/maskulabs/inertia-app"
     },
-    "funding": [
-        {
-            "type": "opencollective",
-            "url": "https://opencollective.com/yiisoft"
-        },
-        {
-            "type": "github",
-            "url": "https://github.com/sponsors/yiisoft"
-        }
-    ],
     "scripts": {
         "serve": [
             "Composer\\Config::disableProcessTimeout",
-            "@php ./yii serve"
+            "APP_ENV=dev npx concurrently -n VITE,PHP \"npm run dev\" \"php ./yii serve\""
         ],
         "test": "codecept run"
     },
     "require": {
-        "php": "8.2 - 8.5",
+        "php": "^8.5",
         "ext-filter": "*",
         "httpsoft/http-message": "^1.1.6",
+        "maskulabs/inertia-yii": "^1.0",
         "psr/container": "^2.0.2",
         "psr/http-factory": "^1.1",
         "psr/http-message": "^2.0",

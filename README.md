@@ -1,178 +1,157 @@
-<p align="center">
-    <a href="https://github.com/yiisoft" target="_blank">
-        <img src="https://yiisoft.github.io/docs/images/yii_logo.svg" height="100px" alt="Yii">
-    </a>
-    <h1 align="center">Yii3 web application</h1>
-    <h3 align="center">An application template for a new web project</h3>
-    <br>
-</p>
+# Inertia App
 
-[![Latest Stable Version](https://poser.pugx.org/yiisoft/app/v)](https://packagist.org/packages/yiisoft/app)
-[![Total Downloads](https://poser.pugx.org/yiisoft/app/downloads)](https://packagist.org/packages/yiisoft/app)
-[![Build status](https://github.com/yiisoft/app/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/yiisoft/app/actions/workflows/build.yml?query=branch%3Amaster)
-[![Code Coverage](https://codecov.io/gh/yiisoft/app/branch/master/graph/badge.svg?token=TDZ2bErTcN)](https://codecov.io/gh/yiisoft/app)
-[![Static analysis](https://github.com/yiisoft/app/actions/workflows/static.yml/badge.svg?branch=master)](https://github.com/yiisoft/app/actions/workflows/static.yml?query=branch%3Amaster)
-[![type-coverage](https://shepherd.dev/github/yiisoft/app/coverage.svg)](https://shepherd.dev/github/yiisoft/app)
+Web application based on Yii 3 and Inertia.js.
 
 <p>
-    <a href="https://github.com/yiisoft/app" target="_blank">
-        <img src="screenshot.png" alt="Home page">
-    </a>
+    <img src="screenshot.png" alt="Application screenshot">
 </p>
 
-The package is a classic web application template. If you need console only or API please start with corresponding
-templates:
+## About
 
-- [Console application template](https://github.com/yiisoft/app-console)
-- [API application template](https://github.com/yiisoft/app-api)
+This repository contains an application built on top of the
+[`yiisoft/app`](https://github.com/yiisoft/app) template.
+
+It includes project-specific modifications and configuration for a web application using:
+
+- PHP 8.5
+- Yii 3
+- Inertia.js
+- Vue 3
+- Vite
 
 ## Requirements
 
-- PHP 8.2 - 8.5.
+- PHP 8.5
+- [Composer](https://getcomposer.org/)
+- [Node.js](https://nodejs.org/) with npm
 
 ## Installation
 
 ### Local installation
 
-If you do not have [Composer](https://getcomposer.org/), you may install it by following the instructions
-at [getcomposer.org](https://getcomposer.org/doc/00-intro.md).
-
-Create a project:
-
+Create a project and install dependencies:
 ```shell
-composer create-project yiisoft/app myproject
+composer create-project maskulabs/inertia-app myproject --stability=dev
 cd myproject
+npm install
 ```
-
 > [!NOTE]
 > Ensure that Composer is executed with the same PHP version that will be used to run the application.
 
 To run the app:
-
 ```shell
-APP_ENV=dev ./yii serve
+composer serve
 ```
-
-Now you should be able to access the application through the URL printed to console.
-Usually it is `http://localhost:8080`.
-
-### Installation with Docker
+The application should then be available at the URL printed in the console, usually:
+```text
+http://localhost:8080
+```
+## Docker
 
 > [!WARNING]
-> Docker compose version 2.24 or above is required.
+> Docker Compose version 2.24 or newer is required.
 
-Fork the repository, clone it, then:
-
+Clone the repository and install dependencies:
 ```shell
-cd myproject
 make composer update
 ```
-
-To run the app:
-
+Start the development environment:
 ```shell
 make up
 ```
-
-To stop the app:
-
+Stop it:
 ```shell
 make down
 ```
-
-The application is available at `http://localhost`.
-
-Other make commands are available in the `Makefile` and can be listed with:
-
+The application will be available at:
+```text
+http://localhost
+```
+To see all available commands:
 ```shell
 make help
 ```
+## Useful make commands
 
-## Directory structure
-
-The application template has the following structure:
-
+### Development
+```shell
+make build
+make up
+make down
+make stop
+make clear
+make shell
 ```
+### Tools
+```shell
+make yii <command>
+make composer <command>
+make rector
+make cs-fix
+make npm <command>
+```
+### Tests and analysis
+```shell
+make test
+make test-coverage
+make codecept <command>
+make psalm
+make composer-dependency-analyser
+```
+### Production
+```shell
+make prod-build
+make prod-push
+make prod-deploy
+```
+## Directory structure
+```text
 assets/                 Asset bundle source files.
 config/                 Configuration files.
-    common/             Common configuration and DI definitions.
-    console/            Console-specific configuration.
-    environments/       Environment-specific configuration (dev/test/prod).
-    web/                Web-specific configuration.
-docker/                 Docker-specific files.
-public/                 Files publically accessible from the Internet.
-    assets/             Published/compiled assets.
-    index.php           Entry script.
-runtime/                Files generated during runtime.
+docker/                 Docker configuration.
+frontend/               Frontend source files.
+public/                 Publicly accessible files.
+runtime/                Runtime-generated files.
 src/                    Application source code.
-    Console/            Console commands.
-    Shared/             Code shared between web and console applications.
-    Web/                Web-specific code (actions, handlers, layout).
-        Shared/         Shared web components.
-            Layout/     Layout components and templates.
-    Environment.php     Environment configuration class.
-tests/                  A set of Codeception tests for the application.
-    Console/            Console command tests.
-    Functional/         Functional tests.
-    Unit/               Unit tests.
-    Web/                Web actions tests.
-vendor/                 Installed Composer packages.
-Makefile                Config for make command.
+tests/                  Test suite.
+vendor/                 Composer dependencies.
+Makefile                Development and deployment commands.
 yii                     Console application entry point.
 ```
-
 ## Testing
 
-The template comes with ready to use [Codeception](https://codeception.com/) configuration.
-To execute tests, in local installation run:
+The project uses [Codeception](https://codeception.com/) and PHPUnit-based tooling.
 
+For local execution:
 ```shell
 ./vendor/bin/codecept build
-
 APP_ENV=test ./yii serve > ./runtime/yii.log 2>&1 &
 ./vendor/bin/codecept run
 ```
-
-For Docker:
-
+Using Docker:
 ```shell
 make codecept build
-make codecept run
+make test
 ```
-
 ## Static analysis
 
-The code is statically analyzed with [Psalm](https://psalm.dev/). To run static analysis:
-
+Static analysis is available via Psalm:
 ```shell
 ./vendor/bin/psalm
 ```
-
-or, using Docker:
-
+Or with Docker:
 ```shell
 make psalm
 ```
+## Attribution
 
-## Support
-
-If you need help or have a question, check out [Yii Community Resources](https://www.yiiframework.com/community).
+This project is based on the
+[`yiisoft/app`](https://github.com/yiisoft/app) application template by Yii Software.
 
 ## License
 
-The Yii3 web application template is free software. It is released under the terms of the BSD License.
-Please see [`LICENSE`](./LICENSE.md) for more information.
+This repository is based on software originally distributed under the BSD License.
 
-Maintained by [Yii Software](https://www.yiiframework.com/).
+See [LICENSE.md](./LICENSE.md) for the full license text and terms applicable to the original code.
 
-## Support the project
-
-[![Open Collective](https://img.shields.io/badge/Open%20Collective-sponsor-7eadf1?logo=open%20collective&logoColor=7eadf1&labelColor=555555)](https://opencollective.com/yiisoft)
-
-## Follow updates
-
-[![Official website](https://img.shields.io/badge/Powered_by-Yii_Framework-green.svg?style=flat)](https://www.yiiframework.com/)
-[![Twitter](https://img.shields.io/badge/twitter-follow-1DA1F2?logo=twitter&logoColor=1DA1F2&labelColor=555555?style=flat)](https://twitter.com/yiiframework)
-[![Telegram](https://img.shields.io/badge/telegram-join-1DA1F2?style=flat&logo=telegram)](https://t.me/yii3en)
-[![Facebook](https://img.shields.io/badge/facebook-join-1DA1F2?style=flat&logo=facebook&logoColor=ffffff)](https://www.facebook.com/groups/yiitalk)
-[![Slack](https://img.shields.io/badge/slack-join-1DA1F2?style=flat&logo=slack)](https://yiiframework.com/go/slack)
+Unless stated otherwise, modifications contained in this repository are distributed under the same license.

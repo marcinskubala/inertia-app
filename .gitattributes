@@ -28,6 +28,7 @@
 /LICENSE.md             export-ignore
 /README.md              export-ignore
 /composer.lock          export-ignore
+/package-lock.json      export-ignore
 
 # Avoid merge conflicts in CHANGELOG
 # https://about.gitlab.com/2015/02/10/gitlab-reduced-merge-conflicts-by-90-percent-with-changelog-placeholders/
