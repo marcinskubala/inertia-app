@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Web\NotFound\NotFoundMiddleware;
+use App\Web\NotFound\NotFoundHandler;
 use MaskuLabs\InertiaPsr\Middleware\Middleware as InertiaMiddleware;
 use MaskuLabs\InertiaPsr\Ssr\Middleware as InertiaSsrMiddleware;
 use MaskuLabs\InertiaYii\Cache\CacheControlProvider as InertiaCacheControlProvider;
+use MaskuLabs\InertiaYii\Middleware\ErrorPageMiddleware;
 use MaskuLabs\InertiaYii\Middleware\ValidationExceptionMiddleware as InertiaValidationExceptionMiddleware;
 use Yiisoft\Csrf\CsrfTokenMiddleware;
 use Yiisoft\Definitions\DynamicReference;
@@ -44,13 +45,14 @@ return [
                         ],
                         InertiaMiddleware::class,
                         InertiaSsrMiddleware::class,
+                        ErrorPageMiddleware::class,
                         InertiaValidationExceptionMiddleware::class,
 
                         Router::class,
-                        NotFoundMiddleware::class,
                     ],
                 ],
             ]),
+            'fallbackHandler' => Reference::to(NotFoundHandler::class),
         ],
     ],
 

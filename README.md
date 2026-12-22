@@ -133,6 +133,17 @@ loading mode. If the SSR server is unavailable or rendering fails, the
 application falls back to client-side rendering by default. For troubleshooting, set
 `gateway.throwOnError` to `true` temporarily to surface rendering errors.
 
+## HTTP error pages
+
+The application renders 404 responses as the Inertia `error` component in all
+environments. In production, the same component also handles 403, 500 and 503
+responses. Yii's standard diagnostic error responses remain available during
+development.
+
+Configure the component and the handled HTTP statuses in
+`config/web/di/inertia.php`. API responses and errors outside the Inertia page
+middleware continue to use normal Yii error handling.
+
 ## Useful make commands
 
 ### Development
