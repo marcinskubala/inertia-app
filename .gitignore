@@ -36,3 +36,9 @@ c3.php
 
 #devcontainer
 /.devcontainer
+
+#assets
+/assets/build/
+
+# Local environment configuration
+.env

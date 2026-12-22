@@ -11,11 +11,11 @@ use function sprintf;
 
 final class Environment
 {
-    public const DEV = 'dev';
-    public const TEST = 'test';
-    public const PROD = 'prod';
+    public const string DEV = 'dev';
+    public const string TEST = 'test';
+    public const string PROD = 'prod';
 
-    public const ENVIRONMENTS = [
+    public const array ENVIRONMENTS = [
         self::DEV,
         self::TEST,
         self::PROD,
@@ -78,19 +78,18 @@ final class Environment
 
     private static function setEnvironment(): void
     {
-        $environment = self::getRawValue('APP_ENV');
+        $environment = self::getRawValue('APP_ENV') ?: self::PROD;
 
         if (!in_array($environment, self::ENVIRONMENTS, true)) {
-            if ($environment === null) {
-                $message = 'APP_ENV environment variable is empty.';
-            } else {
-                $message = sprintf('APP_ENV="%s" environment is invalid.', $environment);
-            }
-
-            $message .= sprintf(' Valid values are "%s".', implode('", "', self::ENVIRONMENTS));
-
-            throw new RuntimeException($message);
+            throw new RuntimeException(
+                sprintf(
+                    'APP_ENV="%s" is invalid. Valid values are "%s".',
+                    $environment,
+                    implode('", "', self::ENVIRONMENTS),
+                ),
+            );
         }
+
         self::$values['APP_ENV'] = $environment;
     }
 

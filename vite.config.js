@@ -17,7 +17,7 @@ export default defineConfig({
     build: {
         // generate .vite/manifest.json in outDir
         manifest: true,
-        rollupOptions: {
+        rolldownOptions: {
             input: [
                 'frontend/app.js',
             ]
@@ -27,7 +27,7 @@ export default defineConfig({
     },
     resolve: {
         alias: {
-            '@': path.resolve(__dirname, './frontend'),
+            '@': path.resolve(import.meta.dirname, './frontend'),
         },
     },
     server: {

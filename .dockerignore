@@ -3,9 +3,17 @@
 
 # except:
 
+!/docker/**/Caddyfile
 !/config
 !/public
 !/src
+!/frontend
+!/assets
+/assets/build
+!package.json
+!package-lock.json
+!vite.config.js
+!jsconfig.json
 !autoload.php
 !yii
 !composer.json

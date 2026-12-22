@@ -46,9 +46,24 @@ RUN \
 ENV HOME=/home/${USER_NAME}
 USER ${USER_NAME}
 
+COPY docker/dev/Caddyfile /etc/frankenphp/Caddyfile
+
 #
 # Production
 #
+
+FROM node:26 AS frontend-builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY frontend ./frontend
+COPY assets ./assets
+COPY vite.config.js jsconfig.json ./
+
+RUN npm run build:spa
 
 FROM base AS prod-builder
 COPY --from=composer /composer /usr/bin/composer
@@ -59,5 +74,7 @@ RUN --mount=type=cache,target=/tmp/cache \
 
 FROM base AS prod
 ENV APP_ENV=prod
+COPY docker/Caddyfile /etc/frankenphp/Caddyfile
 COPY --from=prod-builder --chown=www-data:www-data /app /app
+COPY --from=frontend-builder --chown=www-data:www-data /app/assets/build/spa /app/assets/build/spa
 USER www-data

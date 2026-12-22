@@ -2,8 +2,8 @@ actor: WebTester
 extensions:
   enabled:
     - Codeception\Extension\RunProcess:
-        0: composer serve
-        sleep: 3
+        0: php ./yii serve
+        sleep: 5
 modules:
   enabled:
     - PhpBrowser:
