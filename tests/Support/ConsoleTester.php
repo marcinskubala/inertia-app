@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Support;
 
 use function dirname;
+use function escapeshellarg;
+
+use const PHP_BINARY;
 
 /**
  * Inherited Methods
@@ -32,7 +35,8 @@ class ConsoleTester extends \Codeception\Actor
     public function runApp(?string $parameters = null): void
     {
         $this->runShellCommand(
-            dirname(__DIR__, 2) . '/yii' . ($parameters === null ? '' : (' ' . $parameters)),
+            escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__, 2) . '/yii')
+            . ($parameters === null ? '' : (' ' . $parameters)),
         );
     }
 }

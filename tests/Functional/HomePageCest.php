@@ -19,9 +19,9 @@ final class HomePageCest
         );
 
         assertSame(200, $response->getStatusCode());
-        assertStringContainsString(
-            'Don\'t forget to check the guide',
-            $response->getBody()->getContents(),
-        );
+        $body = $response->getBody()->getContents();
+        assertStringContainsString('data-page="app"', $body);
+        assertStringContainsString('id="app"', $body);
+        assertStringContainsString('"component":"home"', $body);
     }
 }
