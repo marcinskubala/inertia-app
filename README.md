@@ -89,6 +89,50 @@ To see all available commands:
 ```shell
 make help
 ```
+
+## Server-side rendering (SSR)
+
+SSR is disabled by default. To enable it, set `gateway.enabled` to `true` in the
+`maskulabs/inertia-yii` configuration in `config/web/params.php`.
+
+### Development
+
+The Inertia Vite plugin handles SSR through the running Vite development server.
+With `APP_ENV=dev`, the gateway uses development mode automatically.
+
+- Local installation: use `http://localhost:5173` as the gateway URL.
+- Docker: use `http://vite:5173` as the gateway URL, since PHP and Vite run in
+  separate containers.
+
+No separate SSR server is required in development.
+
+### Production
+
+With `APP_ENV=prod`, the application uses the compiled SPA assets and the gateway
+switches to the standalone SSR endpoint. The production PHP Docker image builds
+the SPA assets automatically but does not run an SSR server.
+
+To enable production SSR, install the npm dependencies and build both bundles in
+the environment where the Node.js SSR server will run. Use the same application
+revision and dependency versions as the deployed SPA:
+
+```shell
+npm install
+npm run build
+node assets/build/ssr/app.js
+```
+
+Keep the SSR server running alongside the PHP application and configure the
+gateway URL to reach it, for example `http://localhost:13714` if both processes
+run on the same host without separate network namespaces, or
+`http://ssr:13714` if the SSR server runs as a separate Docker service named
+`ssr`. The SSR port should not be exposed publicly.
+
+The gateway's `devMode` controls the SSR endpoint independently of Vite's asset
+loading mode. If the SSR server is unavailable or rendering fails, the
+application falls back to client-side rendering by default. For troubleshooting, set
+`gateway.throwOnError` to `true` temporarily to surface rendering errors.
+
 ## Useful make commands
 
 ### Development
