@@ -36,3 +36,6 @@ c3.php
 
 #devcontainer
 /.devcontainer
+
+# Local environment configuration
+.env

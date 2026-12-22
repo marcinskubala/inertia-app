@@ -38,15 +38,25 @@ npm install
 > [!NOTE]
 > Ensure that Composer is executed with the same PHP version that will be used to run the application.
 
+Copy the example environment file and adjust as needed:
+
+```shell
+cp .env.example .env
+```
+
 To run the app:
 ```shell
 composer serve
 ```
-The application should then be available at the URL printed in the console, usually:
-```text
-http://localhost:8080
-```
-## Docker
+
+This starts both Vite and the PHP development server. Open the application at the URL
+printed in the console, usually `http://localhost:8080`.
+
+> [!TIP]
+> Keep the local `.env` file out of version control. In production, configure
+> environment variables through your server or container.
+
+### Installation with Docker
 
 > [!WARNING]
 > Docker Compose version 2.24 or newer is required.
@@ -59,7 +69,15 @@ Start the development environment:
 ```shell
 make up
 ```
-Stop it:
+
+To open the running app in your default browser:
+
+```shell
+make open
+```
+
+To stop the app:
+
 ```shell
 make down
 ```
@@ -113,7 +131,15 @@ frontend/               Frontend source files.
 public/                 Publicly accessible files.
 runtime/                Runtime-generated files.
 src/                    Application source code.
-tests/                  Test suite.
+    Console/            Console commands.
+    Shared/             Code shared between web and console applications.
+    Web/                Web-specific actions, middleware and layout.
+    Environment.php     Environment configuration class.
+tests/                  Codeception test suite.
+    Console/            Console command tests.
+    Functional/         Functional tests.
+    Unit/               Unit tests.
+    Web/                Web actions tests.
 vendor/                 Composer dependencies.
 Makefile                Development and deployment commands.
 yii                     Console application entry point.

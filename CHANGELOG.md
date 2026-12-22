@@ -1,12 +1,28 @@
 # Yii3 Web Application Template Change Log
 
-## 1.2.1 under development
+## 1.4.1 under development
+
+- Enh #461: Enhance `make up` and add `make open` (@samdark)
+- Enh #487, #488, #490, #491, #493, #494: Update composer dependencies (@vjik)
+
+## 1.4.0 April 12, 2026
+
+- New #459: Add explicit `Caddyfile`s for dev and prod (@samdark)
+
+## 1.3.0 April 06, 2026
 
 - Chg #430: Replace deprecated PHP CS Fixer rule set `@PER-CS2.0` with `@PER-CS` (@dbuhonov)
 - Chg #447, #450: Allow symfony/console 8 (@samdark)
 - Enh #448: Add grouping to `make` help output (@Xakki, @samdark)
 - Enh #449: Update composer dependencies and refactor to replace use of deprecated classes (@vjik)
 - Chg #449: Remove `yiisoft/data-response` dependency (@vjik)
+- Chg #443: Do not write logs to file since that's not needed for both Docker and `./yii serve` (@samdark)
+- Chg #447, #450: Allow `symfony/console` 8 (@samdark)
+- Chg #449: Remove `yiisoft/data-response` dependency (@vjik)
+- Enh #417: Add `.env` for development without Docker (@samdark)
+- Enh #448: Add grouping to `make` help output (@Xakki, @samdark)
+- Enh #449, #457: Update composer dependencies and refactor to replace use of deprecated classes (@vjik)
+- Enh #456: Add "service update paused" case for swarm deployment log parsing (@samdark)
 
 ## 1.2.0 February 20, 2026
 
