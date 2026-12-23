@@ -1,5 +1,7 @@
 # Inertia App
 
+[![CI](https://github.com/maskulabs/inertia-app/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/maskulabs/inertia-app/actions/workflows/ci.yml)
+
 Web application based on Yii 3 and Inertia.js.
 
 <p>
